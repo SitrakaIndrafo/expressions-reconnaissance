@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sourire ou neutre ?</title>
+<body style="font-family: sans-serif; text-align: center">
+  <h1>Sourire ou neutre ?</h1>
+  <input type="file" id="choix" accept="image/*">
+  <br><br>
+  <img id="apercu" style="max-height: 350px">
+  <h2 id="resultat"></h2>
+  <p>Zone analysée :</p>
+  <img id="zone" width="144">
+
+<script>
+choix.onchange = async () => {
+  const photo = choix.files[0];
+  if (!photo) return;
+  apercu.src = URL.createObjectURL(photo);
+  resultat.textContent = "Analyse en cours...";
+  zone.removeAttribute("src");
+
+  const envoi = new FormData();
+  envoi.append("fichier", photo);
+  const retour = await fetch("/predire", { method: "POST", body: envoi });
+  const r = await retour.json();
+
+  if (r.erreur) {
+    resultat.textContent = r.erreur;
+    return;
+  }
+  resultat.textContent =
+    "Visage " + (r.reponse === "sourire" ? "souriant 🙂" : "neutre 😐");
+  zone.src = "data:image/png;base64," + r.visage;
+};
+</script>
+</body>

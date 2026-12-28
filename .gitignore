@@ -1,0 +1,6 @@
+.venv/
+fer2013/
+data/
+models/
+__pycache__/
+*.jpg
