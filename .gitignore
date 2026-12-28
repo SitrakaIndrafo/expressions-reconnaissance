@@ -2,3 +2,5 @@
 fer2013/
 __pycache__/
 *.jpg
+mlflow.db
+mlruns/
