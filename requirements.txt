@@ -3,5 +3,5 @@ uvicorn
 python-multipart
 opencv-python-headless<5
 numpy
-scikit-learn
+scikit-learn==1.10.0
 joblib

@@ -1,6 +1,7 @@
-.venv/
-fer2013/
-__pycache__/
+.venv
+data
+fer2013
+.git
+.dvc
 *.jpg
 mlflow.db
-mlruns/
